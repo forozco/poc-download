@@ -1,0 +1,60 @@
+<div class="container py-5" style="max-width: 720px;">
+
+  <h4 class="mb-4 fw-bold">Download POC — Servicio de descarga</h4>
+
+  <!-- Config -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-secondary text-white">Configuración</div>
+    <div class="card-body">
+      <label class="form-label">API Base URL</label>
+      <input class="form-control font-monospace" [(ngModel)]="apiBase"
+             placeholder="/api/impugnaine-intra/v1">
+      <small class="text-muted">Cambia la URL si tu backend corre en otro puerto.</small>
+    </div>
+  </div>
+
+  <!-- Archivo individual -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-primary text-white fw-semibold">
+      POST /dirAbogado/descarga-archivo
+    </div>
+    <div class="card-body">
+      <label class="form-label">Ruta del archivo</label>
+      <input class="form-control font-monospace mb-2" [(ngModel)]="archivoPath"
+             placeholder="ej. expedientes/uuid-o-folio/carpeta/archivo.pdf">
+      <div class="bg-light border rounded p-2 mb-3 font-monospace small text-break">
+        &#123; "archivo": "{{ archivoPath }}" &#125;
+      </div>
+      <button class="btn btn-primary" (click)="descargarArchivo()" [disabled]="loading()">
+        @if (loading()) { <span class="spinner-border spinner-border-sm me-1"></span> Descargando... }
+        @else { Descargar archivo }
+      </button>
+    </div>
+  </div>
+
+  <!-- ZIP -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-primary text-white fw-semibold">
+      POST /dirAbogado/descarga-archivosZip
+    </div>
+    <div class="card-body">
+      <label class="form-label">Rutas de archivos <span class="text-muted fw-normal">(una por línea)</span></label>
+      <textarea class="form-control font-monospace mb-3" rows="4" [(ngModel)]="archivosText"
+               placeholder="expedientes/uuid-o-folio/carpeta/archivo1.pdf&#10;expedientes/uuid-o-folio/carpeta/archivo2.pdf"></textarea>
+      <label class="form-label">Nombre del ZIP</label>
+      <input class="form-control mb-3" [(ngModel)]="nombreZip" placeholder="ej. mi-descarga.zip">
+      <button class="btn btn-primary" (click)="descargarZip()" [disabled]="loading()">
+        @if (loading()) { <span class="spinner-border spinner-border-sm me-1"></span> Generando ZIP... }
+        @else { Descargar ZIP }
+      </button>
+    </div>
+  </div>
+
+  <!-- Status -->
+  @if (statusMsg()) {
+    <div class="alert" [class.alert-success]="statusOk()" [class.alert-danger]="!statusOk()">
+      {{ statusMsg() }}
+    </div>
+  }
+
+</div>
