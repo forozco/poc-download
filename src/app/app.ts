@@ -10,7 +10,7 @@ import { HttpClient } from '@angular/common/http';
 export class AppComponent {
   private http = inject(HttpClient);
 
-  apiBase = 'http://localhost:8080/api/impugnaine-intra/v1';
+  apiBase = 'http://localhost:8084';
 
   // Archivo individual
   archivoPath = '';
